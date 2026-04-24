@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Călătorie în Spațiul Cosmic</title>
+    <style>
+        /* Resetare și Setări de Bază */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #050510;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Fundal Animat cu Stele */
+        .stars-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 90px 40px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: starsMove 100s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes starsMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        /* Stilizarea Paginilor */
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding: 60px 20px;
+            box-sizing: border-box;
+            text-align: center;
+            animation: fadeInOut 0.8s ease-in-out;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeInOut {
+            from { opacity: 0; transform: scale(0.98) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Tipografie și Conținut */
+        h1 {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(0, 195, 255, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .content-box {
+            max-width: 900px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #d1e8ff;
+            text-align: justify;
+        }
+
+        /* Caseta de Definiții */
+        .definitions {
+            background: rgba(0, 195, 255, 0.1);
+            border-left: 5px solid #00c3ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+            text-align: left;
+        }
+
+        .definitions h3 {
+            margin-top: 0;
+            color: #00c3ff;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .definitions ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .definitions li {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #e0f7fa;
+        }
+
+        .definitions strong {
+            color: #38ef7d;
+            font-size: 1.2rem;
+        }
+
+        /* Efecte pentru Imagini */
+        .space-img {
+            max-width: 100%;
+            height: 450px;
+            width: 900px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 153, 255, 0.2);
+            margin-bottom: 40px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .space-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 195, 255, 0.5);
+        }
+
+        /* Stilizarea Butoanelor */
+        .btn-next {
+            background: linear-gradient(90deg, #1a2a6c, #11998e, #38ef7d);
+            background-size: 200% auto;
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.5s;
+            box-shadow: 0 0 20px rgba(56, 239, 125, 0.4);
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        .btn-next:hover {
+            background-position: right center;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(56, 239, 125, 0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-background"></div>
+
+    <div id="page1" class="page active">
+        <h1>Misterele Universului</h1>
+        
+        <div class="content-box">
+            <p>Spațiul cosmic este o întindere vastă, rece și tăcută, care conține absolut tot ceea ce cunoaștem: materia, energia, timpul și spațiul în sine. De la începuturile timpurilor, omenirea a privit spre cerul înstelat cu o fascinație profundă. Ne-am ghidat corăbiile după constelații și am creat mitologii întregi în jurul mișcării aștrilor.</p>
+            <p>Astăzi, datorită științei, știm că universul a luat naștere în urmă cu aproximativ 13,8 miliarde de ani, printr-un eveniment colosal numit Big Bang. De atunci, acesta se află într-o expansiune continuă și accelerată. Dimensiunile sale sunt atât de mari încât mintea umană cu greu le poate cuprinde, motiv pentru care astronomii nu măsoară distanțele în kilometri, ci folosind viteza luminii.</p>
+            
+            <div class="definitions">
+                <h3>Termeni Cheie:</h3>
+                <ul>
+                    <li><strong>Univers:</strong> Totalitatea spațiului, timpului, materiei și energiei existente. Include toate galaxiile, stelele și planetele.</li>
+                    <li><strong>An-lumină:</strong> Unitatea de măsură pentru distanțele astronomice, reprezentând distanța pe care lumina o parcurge într-un an în vid (aproximativ 9.46 trilioane de kilometri).</li>
+                    <li><strong>Vid Cosmic:</strong> O regiune a spațiului care conține o densitate extrem de scăzută de materie, deși nu este niciodată complet "goală" (conține radiații și particule subatomice).</li>
+                </ul>
+            </div>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop" alt="Vedere din Spațiu" class="space-img">
+        <button class="btn-next" onclick="goToPage(2)">Descoperă Sistemul Solar ➔</button>
+    </div>
+
+    <div id="page2" class="page">
+        <h1>Sistemul Nostru Solar</h1>
+        
+        <div class="content-box">
+            <p>Sistemul Solar este casa noastră cosmică, un cartier stelar situat într-unul dintre brațele spiralei galaxiei Calea Lactee. S-a format în urmă cu 4,6 miliarde de ani dintr-un nor uriaș de praf și gaz cosmic. În centrul său domină Soarele, o stea de mărime medie a cărei gravitație imensă ține laolaltă tot sistemul.</p>
+            <p>În jurul Soarelui orbitează opt planete distincte, împărțite în două categorii: cele interioare (Mijlocul stâncos: Mercur, Venus, Pământ, Marte) și cele exterioare (Giganții gazoși și de gheață: Jupiter, Saturn, Uranus, Neptun). Dincolo de orbita lui Neptun se întinde Centura Kuiper, o regiune rece plină de planete pitice precum Pluto și rămășițe înghețate de la formarea sistemului.</p>
+            
+            <div class="definitions">
+                <h3>Termeni Cheie:</h3>
+                <ul>
+                    <li><strong>Orbită:</strong> Traiectoria curbă pe care un obiect ceresc o descrie în jurul unui alt corp mai masiv, sub influența gravitației acestuia.</li>
+                    <li><strong>Planetă telurică:</strong> O planetă compusă în principal din roci silicate sau metale, având o suprafață solidă (ex: Pământul).</li>
+                    <li><strong>Gigant gazos:</strong> O planetă de dimensiuni uriașe compusă în mare parte din gaze (hidrogen și heliu), neavând o suprafață solidă definită (ex: Jupiter).</li>
+                </ul>
+            </div>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=1200&auto=format&fit=crop" alt="Planete" class="space-img">
+        <button class="btn-next" onclick="goToPage(3)">Călătorește spre Galaxii ➔</button>
+    </div>
+
+    <div id="page3" class="page">
+        <h1>Galaxii și Nebuloase</h1>
+        
+        <div class="content-box">
+            <p>Când părăsim granițele Sistemului Solar, intrăm în spațiul interstelar. Aici descoperim structurile gigantice ale cosmosului: galaxiile. Galaxia noastră, Calea Lactee, este doar una dintre cele aproximativ 2 trilioane de galaxii din universul observabil. Ele vin în diverse forme: spirale maiestuoase, eliptice dense sau galaxii neregulate rezultate în urma coliziunilor cosmice.</p>
+            <p>Între stelele din galaxii plutesc nebuloasele. Acești nori uriași, luminați spectaculos de radiația stelelor din apropiere, funcționează adesea ca adevărate "creșe stelare", locurile unde materia se condensează pentru a da naștere unor noi sori. În centrul multor galaxii, forțe incredibile sfărâmă legile fizicii clasice, formând găuri negre supermasive.</p>
+            
+            <div class="definitions">
+                <h3>Termeni Cheie:</h3>
+                <ul>
+                    <li><strong>Galaxie:</strong> Un sistem masiv legat gravitațional, alcătuit din stele, gaze, praf stelar și materie întunecată.</li>
+                    <li><strong>Nebuloasă:</strong> Un nor interstelar masiv de praf, hidrogen, heliu și alte gaze ionizate. Pot fi regiuni de formare a stelelor sau rămășițe ale unor explozii de supernove.</li>
+                    <li><strong>Gaură Neagră:</strong> O regiune în spațiu-timp cu o forță gravitațională atât de mare, încât nimic — nici măcar lumina — nu poate scăpa din interiorul ei odată ce a trecut de "orizontul evenimentelor".</li>
+                </ul>
+            </div>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop" alt="Nebuloasă" class="space-img">
+        <button class="btn-next" onclick="goToPage(4)">Vezi Viitorul Explorării ➔</button>
+    </div>
+
+    <div id="page4" class="page">
+        <h1>Viitorul Explorării</h1>
+        
+        <div class="content-box">
+            <p>Omenirea se află în zorii unei noi ere spațiale. Cu telescoape de ultimă generație, precum James Webb, nu doar privim miliarde de ani în trecut spre formarea primelor stele, ci analizăm și atmosferele planetelor din afara sistemului nostru solar, căutând semne de apă și, potențial, de viață.</p>
+            <p>În deceniile următoare, ne propunem să stabilim o prezență permanentă pe Lună prin programul Artemis, transformând-o într-o bază de lansare. Obiectivul suprem pe termen mediu este însă trimiterea unui echipaj uman pe Marte și începerea colonizării interplanetare. Viitorul promite tehnologii revoluționare: propulsie ionică, zboruri sub-orbitale comerciale și minerit pe asteroizi.</p>
+            
+            <div class="definitions">
+                <h3>Termeni Cheie:</h3>
+                <ul>
+                    <li><strong>Exoplanetă:</strong> O planetă care orbitează în jurul unei alte stele decât Soarele nostru, aflându-se deci în afara Sistemului Solar.</li>
+                    <li><strong>Rover Spațial:</strong> Un vehicul motorizat capabil să se deplaseze pe suprafața unei planete sau a altui corp ceresc, dotat cu instrumente științifice autonome (ex: roverul Curiosity de pe Marte).</li>
+                    <li><strong>Viteza de Eliberare:</strong> Viteza minimă necesară pe care trebuie să o atingă o rachetă pentru a învinge definitiv atracția gravitațională a planetei de pe care este lansată.</li>
+                </ul>
+            </div>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?q=80&w=1200&auto=format&fit=crop" alt="Rachetă Spațială" class="space-img">
+        <button class="btn-next" onclick="goToPage(1)">↺ Revino la Început</button>
+    </div>
+
+    <script>
+        function goToPage(pageNumber) {
+            // Ascundem toate paginile
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Afișăm pagina dorită
+            const nextPage = document.getElementById('page' + pageNumber);
+            if (nextPage) {
+                nextPage.classList.add('active');
+                // Derulăm la începutul paginii
+                window.scrollTo(0, 0);
+            }
+        }
+    </script>
+
+</body>
+</html>
